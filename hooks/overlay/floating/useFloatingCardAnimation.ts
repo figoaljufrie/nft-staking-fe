@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 
 interface CardPosition {
   x: number;
@@ -9,24 +9,35 @@ interface CardPosition {
   vr: number;
 }
 
-export default function useFloatingCardsAnimation(cards: any[]) {
-  const [cardPositions, setCardPositions] = useState<CardPosition[]>([]);
+function randomCard(): CardPosition {
+  return {
+    x: Math.random() * (window.innerWidth - 350),
+    y: Math.random() * (window.innerHeight - 490),
+    vx: (Math.random() - 0.5) * 2,
+    vy: (Math.random() - 0.5) * 2,
+    rotation: Math.random() * 360,
+    vr: (Math.random() - 0.5) * 0.5,
+  };
+}
+
+export default function useFloatingCardsAnimation(cards: unknown[]) {
   const animationFrameRef = useRef<number | null>(null);
 
-  // Initialize positions
-  useEffect(() => {
-    const initialPositions = cards.map(() => ({
-      x: Math.random() * (window.innerWidth - 350),
-      y: Math.random() * (window.innerHeight - 490),
-      vx: (Math.random() - 0.5) * 2,
-      vy: (Math.random() - 0.5) * 2,
-      rotation: Math.random() * 360,
-      vr: (Math.random() - 0.5) * 0.5,
-    }));
-    setCardPositions(initialPositions);
-  }, []);
+  // Memoized initial positions recalculated only when cards.length changes
+  const initialPositions = useMemo(
+    () => cards.map(() => randomCard()),
+    [cards.length]
+  );
 
-  // Animation loop
+  // State starts from memoized initial positions
+  const [cardPositions, setCardPositions] = useState<CardPosition[]>(initialPositions);
+
+  // Reset state when initialPositions changes
+  useEffect(() => {
+    setCardPositions(initialPositions);
+  }, [initialPositions]);
+
+  // Animation loop (unchanged)
   useEffect(() => {
     if (cardPositions.length === 0) return;
 
@@ -35,27 +46,25 @@ export default function useFloatingCardsAnimation(cards: any[]) {
     const animate = () => {
       if (!isActive) return;
 
-      setCardPositions((prevPositions) =>
-        prevPositions.map((pos) => {
+      setCardPositions((prev) =>
+        prev.map((pos) => {
+          const cardWidth = 350;
+          const cardHeight = 490;
+
           let newX = pos.x + pos.vx;
           let newY = pos.y + pos.vy;
           let newVx = pos.vx;
           let newVy = pos.vy;
-          let newRotation = pos.rotation + pos.vr;
-
-          const cardWidth = 350;
-          const cardHeight = 490;
+          const newRotation = (pos.rotation + pos.vr) % 360;
 
           if (newX <= 0 || newX >= window.innerWidth - cardWidth) {
             newVx = -newVx;
             newX = Math.max(0, Math.min(window.innerWidth - cardWidth, newX));
           }
+
           if (newY <= 0 || newY >= window.innerHeight - cardHeight) {
             newVy = -newVy;
-            newY = Math.max(
-              0,
-              Math.min(window.innerHeight - cardHeight, newY)
-            );
+            newY = Math.max(0, Math.min(window.innerHeight - cardHeight, newY));
           }
 
           return {
@@ -63,7 +72,7 @@ export default function useFloatingCardsAnimation(cards: any[]) {
             y: newY,
             vx: newVx,
             vy: newVy,
-            rotation: newRotation % 360,
+            rotation: newRotation,
             vr: pos.vr,
           };
         })
@@ -76,10 +85,7 @@ export default function useFloatingCardsAnimation(cards: any[]) {
 
     return () => {
       isActive = false;
-      if (animationFrameRef.current) {
-        cancelAnimationFrame(animationFrameRef.current);
-        animationFrameRef.current = null;
-      }
+      if (animationFrameRef.current) cancelAnimationFrame(animationFrameRef.current);
     };
   }, [cardPositions.length]);
 

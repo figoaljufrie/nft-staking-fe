@@ -10,7 +10,10 @@ import {
   useNFTSymbol,
   useTotalSupply,
 } from "@/features/nft/hooks/read/useNftInfo";
-import { useAvailableNFTs, useMintPrice } from "@/features/nft/hooks/read/useNftPrice";
+import {
+  useAvailableNFTs,
+  useMintPrice,
+} from "@/features/nft/hooks/read/useNftPrice";
 import { useMintPublic } from "@/features/nft/hooks/write/useNftMint";
 
 // Components
@@ -68,9 +71,15 @@ export default function MintContainer() {
         setSelectedNFT(null);
         setTxHash(null);
       }, 3000);
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Mint failed:", error);
-      alert(error.message || "Minting failed. Please try again.");
+
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Minting failed. Please try again.";
+
+      alert(message);
     } finally {
       setIsMinting(false);
     }

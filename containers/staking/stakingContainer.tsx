@@ -108,9 +108,12 @@ export default function StakingContainer() {
 
       setSelectedUnstaked(new Set());
       alert("NFTs staked successfully!");
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Staking failed:", error);
-      alert(error.message || "Staking failed");
+
+      const message = error instanceof Error ? error.message : "Staking failed";
+
+      alert(message);
     } finally {
       setIsApproving(false);
       setIsStaking(false);
@@ -125,9 +128,13 @@ export default function StakingContainer() {
       await withdraw.mutateAsync(Array.from(selectedStaked));
       setSelectedStaked(new Set());
       alert("NFTs withdrawn successfully!");
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Withdrawal failed:", error);
-      alert(error.message || "Withdrawal failed");
+
+      const message =
+        error instanceof Error ? error.message : "Withdrawal failed";
+
+      alert(message);
     } finally {
       setIsWithdrawing(false);
     }
@@ -138,9 +145,12 @@ export default function StakingContainer() {
     try {
       await claimRewards.mutateAsync();
       alert("Rewards claimed successfully!");
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Claim failed:", error);
-      alert(error.message || "Claim failed");
+
+      const message = error instanceof Error ? error.message : "Claim failed";
+
+      alert(message);
     } finally {
       setIsClaiming(false);
     }
@@ -156,9 +166,13 @@ export default function StakingContainer() {
       await emergencyUnstake.mutateAsync(Array.from(selectedStaked));
       setSelectedStaked(new Set());
       alert("Emergency unstake successful!");
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Emergency unstake failed:", error);
-      alert(error.message || "Emergency unstake failed");
+
+      const message =
+        error instanceof Error ? error.message : "Emergency unstake failed";
+
+      alert(message);
     } finally {
       setIsEmergencyUnstaking(false);
     }

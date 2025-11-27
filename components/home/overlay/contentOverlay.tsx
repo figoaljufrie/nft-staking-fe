@@ -31,15 +31,6 @@ export default function ContentOverlay({ scrollProgress }: Props) {
     floatingRange.end
   );
 
-  const getSection = () => {
-    if (scrollProgress < heroRange.end) return "hero";
-    if (scrollProgress < featuresRange.end) return "features";
-    if (scrollProgress < ctaRange.end) return "cta";
-    return "floating";
-  };
-
-  const activeSection = getSection();
-
   return (
     <div className="fixed inset-0 pointer-events-none">
       {scrollProgress < featuresRange.start && (

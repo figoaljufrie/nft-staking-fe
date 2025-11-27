@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 interface FloatingCardProps {
   card: {
@@ -52,10 +53,13 @@ export default function FloatingCard({
       onClick={onClick}
     >
       <div className="relative w-full h-full rounded-xl overflow-hidden shadow-2xl shadow-black/20 hover:shadow-black/40 transition-shadow">
-        <img
+        <Image
           src={card.image}
           alt={card.title}
-          className="w-full h-full object-cover"
+          fill
+          className="object-cover"
+          sizes="350px"
+          priority={index === 0}
         />
       </div>
     </motion.div>

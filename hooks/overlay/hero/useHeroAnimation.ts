@@ -119,7 +119,7 @@ export function useHeroAnimation(
       paragraphTimeline.current?.kill();
       wordsReadyRef.current = false;
     };
-  }, []);
+  }, [textRef]);
 
   return {
     headerTimeline,

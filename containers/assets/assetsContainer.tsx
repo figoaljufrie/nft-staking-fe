@@ -67,9 +67,13 @@ export default function AssetsContainer() {
       setTransferAddress("");
       setSelectedTokenId(null);
       alert("Transfer successful!");
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Transfer failed:", error);
-      alert(error.message || "Transfer failed");
+
+      const message =
+        error instanceof Error ? error.message : "Transfer failed";
+
+      alert(message);
     } finally {
       setIsTransferring(false);
     }
@@ -85,9 +89,12 @@ export default function AssetsContainer() {
       setBurnModal(false);
       setSelectedTokenId(null);
       alert("NFT burned successfully!");
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Burn failed:", error);
-      alert(error.message || "Burn failed");
+
+      const message = error instanceof Error ? error.message : "Burn failed";
+
+      alert(message);
     } finally {
       setIsBurning(false);
     }

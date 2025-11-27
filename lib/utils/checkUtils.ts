@@ -24,6 +24,12 @@ export const ensureWalletAndNetwork = async (
   return userAddress;
 };
 
-export const ensureContractExists = (contract: any) => {
+// ---------- FIXED TYPE ----------
+interface WriteContractShape {
+  write?: unknown; // minimum requirement to avoid "any" AND preserve your logic
+}
+// --------------------------------
+
+export const ensureContractExists = (contract: WriteContractShape | undefined) => {
   if (!contract?.write) throw new Error("Write contract not initialized");
 };
