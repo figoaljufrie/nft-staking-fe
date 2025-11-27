@@ -24,14 +24,13 @@ export function HeroText({
   useEffect(() => {
     if (!textRef.current || !wordsReadyRef.current) return;
 
-    const direction = scrollProgress > prevScrollRef.current ? "down" : "up";
     prevScrollRef.current = scrollProgress;
 
     // Original timing - now scrollProgress goes 0-1 for hero section only
     const headerFadeIn = { start: 0.05, end: 0.12 };
-    const headerReveal = { start: 0.10, end: 0.35 };
+    const headerReveal = { start: 0.1, end: 0.35 };
     const paragraphFadeIn = { start: 0.32, end: 0.38 };
-    const paragraphReveal = { start: 0.40, end: 0.65 };
+    const paragraphReveal = { start: 0.4, end: 0.65 };
     const fadeOut = { start: 0.88, end: 0.95 };
 
     const headerProgress = gsap.utils.clamp(
@@ -90,7 +89,14 @@ export function HeroText({
         overwrite: "auto",
       });
     }
-  }, [scrollProgress]);
+  }, [
+    scrollProgress,
+    textRef,
+    headerTimeline,
+    paragraphTimeline,
+    wordsReadyRef,
+    prevScrollRef,
+  ]);
 
   return (
     <div

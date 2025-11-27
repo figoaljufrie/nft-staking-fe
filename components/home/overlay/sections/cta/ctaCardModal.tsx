@@ -5,7 +5,7 @@ interface Props {
   setSelectedCard: React.Dispatch<React.SetStateAction<number | null>>;
 }
 
-export default function CTACardModal({ selectedCard, setSelectedCard }: Props) {
+export default function CTACardModal({ setSelectedCard }: Props) {
   return (
     <>
       <motion.div
@@ -23,7 +23,9 @@ export default function CTACardModal({ selectedCard, setSelectedCard }: Props) {
         transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
       >
         <div className="flex justify-between items-start mb-6">
-          <h2 className="font-mono font-bold text-3xl text-white">Card Details</h2>
+          <h2 className="font-mono font-bold text-3xl text-white">
+            Card Details
+          </h2>
           <button
             onClick={() => setSelectedCard(null)}
             className="text-gray-400 hover:text-white transition-colors"

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-
+import Image from "next/image";
 interface Card {
   id: number;
   title: string;
@@ -63,7 +63,14 @@ export default function CTACards({
               onClick={() => isActive && setSelectedCard(card.id)}
             >
               <div className="relative w-full h-full rounded-xl overflow-hidden shadow-2xl shadow-black/30">
-                <img src={card.image} alt={card.title} className="w-full h-full object-cover" />
+                <Image
+                  src={card.image}
+                  alt={card.title}
+                  fill
+                  className="object-cover"
+                  sizes="350px"
+                  priority={isActive}
+                />
                 {isActive && (
                   <div className="absolute inset-0 ring-4 ring-white/60 rounded-xl pointer-events-none" />
                 )}

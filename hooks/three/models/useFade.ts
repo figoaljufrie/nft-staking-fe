@@ -56,8 +56,12 @@ export function useModelFade({
       ease: "power2.out",
       onUpdate: () => {
         if (modelGroupRef.current) {
-          modelGroupRef.current.traverse((child: any) => {
-            if (child.isMesh && child.material) {
+          modelGroupRef.current.traverse((child: THREE.Object3D) => {
+            if (
+              child instanceof THREE.Mesh &&
+              child.material &&
+              "opacity" in child.material
+            ) {
               child.material.transparent = true;
               child.material.opacity = opacityRef.current.value;
             }
@@ -65,5 +69,5 @@ export function useModelFade({
         }
       },
     });
-  }, [scrollProgress, modelGroupRef]);
+  }, [scrollProgress, modelGroupRef, opacityRef]);
 }

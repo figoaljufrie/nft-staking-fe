@@ -78,9 +78,13 @@ export default function TokensContainer() {
       setTransferTo("");
       setTransferAmount("");
       alert("Transfer successful!");
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Transfer failed:", error);
-      alert(error.message || "Transfer failed");
+
+      const message =
+        error instanceof Error ? error.message : "Transfer failed";
+
+      alert(message);
     } finally {
       setIsTransferring(false);
     }
@@ -106,9 +110,13 @@ export default function TokensContainer() {
       setApprovalSpender("");
       setApprovalAmount("");
       alert("Approval successful!");
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Approval failed:", error);
-      alert(error.message || "Approval failed");
+
+      const message =
+        error instanceof Error ? error.message : "Approval failed";
+
+      alert(message);
     } finally {
       setIsApproving(false);
     }
@@ -130,9 +138,12 @@ export default function TokensContainer() {
 
       setBurnAmount("");
       alert("Tokens burned successfully!");
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Burn failed:", error);
-      alert(error.message || "Burn failed");
+
+      const message = error instanceof Error ? error.message : "Burn failed";
+
+      alert(message);
     } finally {
       setIsBurning(false);
     }
