@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface CardDetailModalProps {
   card: {
@@ -16,7 +16,7 @@ interface CardDetailModalProps {
 
 export default function CardDetailModal({ card, onClose }: CardDetailModalProps) {
   return (
-    <>
+    <AnimatePresence>
       <motion.div
         className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100]"
         initial={{ opacity: 0 }}
@@ -60,6 +60,6 @@ export default function CardDetailModal({ card, onClose }: CardDetailModalProps)
           </p>
         </div>
       </motion.div>
-    </>
+    </AnimatePresence>
   );
 }
