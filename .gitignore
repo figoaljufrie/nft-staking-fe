@@ -47,7 +47,6 @@ local env files
 next-env.d.ts
 
 # 3D model exports
-*.gltf
 *.glb
 *.bin
 *.blend
